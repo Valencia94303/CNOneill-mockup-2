@@ -573,6 +573,98 @@ p {
   padding: 24px;
 }
 
+/* --- Card Overlay Variant (projects page) --- */
+.card--overlay {
+  position: relative;
+  background: var(--dark-blue);
+  height: 320px;
+  overflow: hidden;
+}
+
+.card--overlay:hover {
+  transform: none;
+}
+
+.card--overlay .card__image {
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.card--overlay .card__image img {
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.card--overlay:hover .card__image img {
+  transform: scale(1.05);
+  opacity: 0.6;
+}
+
+.card--overlay .card__image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.85) 0%,
+    rgba(0,0,0,0.5) 40%,
+    rgba(0,0,0,0.1) 70%,
+    transparent 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.card--overlay .card__image-overlay {
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+  bottom: auto;
+}
+
+.card--overlay .card__body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  z-index: 2;
+}
+
+.card--overlay .card__tag {
+  color: var(--accent-orange);
+  font-size: 0.6875rem;
+}
+
+.card--overlay .card__title {
+  color: var(--white);
+  font-size: 1.125rem;
+  margin-bottom: 4px;
+}
+
+.card--overlay .card__meta {
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 0;
+  font-size: 0.8125rem;
+}
+
+.card--overlay .card__description {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  margin-top: 8px;
+  margin-bottom: 0;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+
+.card--overlay:hover .card__description {
+  max-height: 100px;
+  opacity: 1;
+}
+
 .card__tag {
   display: inline-block;
   font-size: 0.75rem;
